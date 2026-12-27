@@ -152,7 +152,25 @@ classdef (InferiorClasses = {?chebfun}) domain
                 end
             end
         end
-        
+
+        % On Octave, perhaps temporarily, we cannot subclass double, and yet
+        % some chebop validation needs this.
+        function tf = isnumeric(dom)
+            tf = true;
+        end
+
+        function tf = isfloat(dom)
+            tf = true;
+        end
+
+        function ind = end(dom, k, n)
+            ind = builtin('end', dom.data, k, n);
+        end
+
+        function n = length(dom)
+            n = builtin('length', dom.data);
+        end
+
     end
-    
+
 end

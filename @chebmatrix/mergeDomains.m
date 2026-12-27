@@ -50,12 +50,19 @@ domLengths = cellfun(@length, doms);
 lengthMatch = ~any(domLengths - domLengths(1));
 if ( lengthMatch )
     % Compare the other entries of DOMS with the first entry.
-    
+
     % A row vector containing the first domain:
-    dom1 = doms{1};
+    % dom1 = doms{1};
     % A matrix containing the rest of the domains:
-    domMat = cell2mat(doms(2:end)');
-    
+    % domMat = cell2mat(doms(2:end)');
+
+    % TODO: workaround for Octave not allowing domain to subclass double
+    dom1 = double(doms{1});
+    domMat = zeros(length(doms) - 1, domLengths(1));
+    for i = 2:length(doms)
+      domMat(i - 1, :) = double(doms{i});
+    end
+
     % Subtract the first row from the rest of the matrix, and check whether we
     % get any non-zero entries. If so, the domains do not match. Otherwise they
     % match.
