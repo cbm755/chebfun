@@ -50,8 +50,8 @@
 %! x = chebfun('x');
 %! f = 2*x;
 
-%!xtest
-%! % upstream copy-on-write bug causes uminus to mutate input
+%!test
+%! % Octave copy-on-write bug used to cause uminus to mutate input
 %! % https://github.com/cbm755/chebfun/issues/13
 %! % https://savannah.gnu.org/bugs/index.php?54028
 %! x = chebfun('x');
