@@ -137,7 +137,7 @@ allResults = cell(0, 4);
 % Loop over the test directories and run the tests in each one.
 for k = 1:numDirs
     testDir = testDirNames{k};
-    if ( exist(testDir, 'dir') )
+    if ( isfolder(testDir) )
         fprintf(['Running tests in ' testDir ':\n']);
         nextResults = runTestsInDirectory(testDir, quietMode);
         allResults = [allResults ; nextResults]; %#ok<AGROW>

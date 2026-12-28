@@ -164,7 +164,7 @@ for ii = 1:ncols
         end
 
         % Set Bop:
-        Bop = [];
+        Bop = '';
         astr = ['a', int2str(ii), int2str(jj)];
         for k = 0:dor
             
@@ -272,7 +272,7 @@ else
   endValsL = [];
   endValsR = [];
   E = eye(nin);
-  warning('off','all') % is there a better way to suppress warnings
+  warnstate = warning('off', 'all');  % is there a better way to suppress warnings
   for ii = 1:nin
       % apply functionals to test basis
       bCol = [];
@@ -298,7 +298,7 @@ else
       endValsL = blkdiag(endValsL, Ul);
       endValsR = blkdiag(endValsR, Ur);
   end
-  warning('on','all') % is there a better way to suppress warnings
+  warning(warnstate);  % turn warnings back on
   endVals = [ endValsL; endValsR ];
 
   % solve system to get B
@@ -463,7 +463,7 @@ end
 % convert each row of Bstar into a string regardless of starTypes
 nbcs = size(Bstar, 1);
 nin = size(Bstar, 2)/2;
-Bstg = cell(nbcs, 1);
+Bstg = repmat({''}, nbcs, 1);
 for ii = 1:nbcs
     % choose list of diffnames
     if ( starTypes(ii) == 2 )

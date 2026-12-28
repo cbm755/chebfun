@@ -136,7 +136,20 @@ t = [2*fc(1,:) ; fc(2:end,:)];                    % Toeplitz vector.
 x = [2*gc(1,:) ; gc(2:end,:)];                    % Embed in Circulant.
 xprime = fft([x ; x(end:-1:2,:)]);                % FFT for Circulant mult.
 aprime = fft([t ; t(end:-1:2,:)]);
-Tfg = ifft(aprime.*xprime);                   % Diag in function space.
+if ~is_octave()
+  Tfg = ifft(aprime.*xprime);                     % Diag in function space.
+else
+  apxp = aprime.*xprime;
+  % Matlab appears to use an exact floating point equality check when determining
+  % to use "c2r": "not exactly conjugate symmetric due to round-off error"
+  % https://www.mathworks.com/help/matlab/ref/ifft.html
+  if all(apxp == conj(apxp([1, end:-1:2], :)))
+    % matlab would give a real result in this case
+    Tfg = real(ifft(apxp));
+  else
+    Tfg = ifft(apxp);
+  end
+end
 hc = .25*[Tfg(1,:); Tfg(2:end,:) + Tfg(end:-1:2,:)];% Extract out result.
 hc = hc(1:mn,:);                                % Take the first half.
 

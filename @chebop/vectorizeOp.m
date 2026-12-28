@@ -12,7 +12,7 @@ function funOut = vectorizeOp(funIn)
 % Example:
 %   b = 3;
 %   fun = @(x) b*x^3;
-%   x = 0:0.1:0;
+%   x = 0:0.1:1;
 %   % fun(x) % This returns an error, suggesting using .^ instead
 %   funVec = chebop.vectorizeOp(fun);
 %   funVec(x)
@@ -25,7 +25,9 @@ function funOut = vectorizeOp(funIn)
 % http://www.chebfun.org/ for Chebfun information.
 
 % The input function on vectorized form:
-fVec = vectorize(funIn);
+% TODO: on Octave, a vectorize(fcn handle) will be fcn handle, but on Matlab
+% vectorize(fcn handle) will be a char.  Force the Matlab result on both.
+fVec = vectorize(char(funIn));
 
 % Begin by obtaining information about potential parameters in funIn
 fFunc = functions(funIn);
