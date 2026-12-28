@@ -109,9 +109,9 @@ for i = 1:length(t)
         
         % Discretize the initial condition.
         discu = disc;
-        do = getExpmDimAdjust(disc);
+        dord = getExpmDimAdjust(disc);
         for k = 1:numel(u0.blocks)
-            discu.dimension = disc.dimension + do(k);
+            discu.dimension = disc.dimension + dord(k);
             f.blocks{k,1} = discu.toValues(u0.blocks{k},1);
         end
         v0 = cell2mat(f.blocks);  
