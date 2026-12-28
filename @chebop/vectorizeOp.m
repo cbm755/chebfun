@@ -12,7 +12,7 @@ function funOut = vectorizeOp(funIn)
 % Example:
 %   b = 3;
 %   fun = @(x) b*x^3;
-%   x = 0:0.1:0;
+%   x = 0:0.1:1;
 %   % fun(x) % This returns an error, suggesting using .^ instead
 %   funVec = chebop.vectorizeOp(fun);
 %   funVec(x)
