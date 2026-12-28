@@ -100,9 +100,9 @@ classdef cheboppref < chebpref
 %     short forcing pulses, which otherwise might get overlooked.
 %
 %   ivpSolver                  - Solver for IVPs
-%     ['ode113']
+%     'ode113'
 %     'ode15s'
-%     'ode45'
+%     ['ode45']
 %     'ode78'
 %     'ode89'
 %     'values'
@@ -466,7 +466,7 @@ classdef cheboppref < chebpref
             factoryPrefs.ivpAbsTol = 1e5*eps;
             factoryPrefs.ivpRelTol = 100*eps;
             factoryPrefs.ivpRestartSolver = true;
-            factoryPrefs.ivpSolver = @chebfun.ode113;
+            factoryPrefs.ivpSolver = @chebfun.ode45;
             factoryPrefs.lambdaMin = 1e-6;
             factoryPrefs.maxDimension = 4096;
             factoryPrefs.maxIter = 25;
