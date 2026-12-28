@@ -37,6 +37,8 @@ else
 
     % Obtain the function string:
     NopString = func2str(N.op);
+    % Octave has lots of spaces in this string
+    NopString = regexprep(NopString, '\s+', '');
 
     % Try to find out what the unknown function is. But first, we must check
     % whether we actually have the argument list available to us...
