@@ -291,12 +291,7 @@ classdef chebop
             p = cheboppref();
 
             % Should anonymous functions automatically be vectorized?
-            if (is_octave)
-                % Temporarily always disable vectorize on Octave
-                N.vectorize = false;
-            else
-                N.vectorize = p.vectorize;
-            end
+            N.vectorize = p.vectorize;
 
             if ( nargin == 0 )
                 return
