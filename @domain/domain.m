@@ -111,10 +111,6 @@ classdef (InferiorClasses = {?chebfun}) domain
             out = d.data;
         end
 
-        function out = feval(s, dom)
-            out = feval(s, dom.data);
-        end
-
         function [varargout] = setdiff(varargin)
             for i=1:nargin
                 varargin{i} = double(varargin{i});
